@@ -1,0 +1,179 @@
+# AutoCAD MCP
+
+A local [MCP](https://modelcontextprotocol.io) server that lets an AI
+assistant work in your running AutoCAD: it reads the drawing, draws, edits,
+organizes layers and blocks, sets up layouts and plots PDFs - by calling
+tools, not by guessing commands.
+
+It works with any MCP client that can start a local (stdio) server - Claude
+Code, Claude Desktop, Cursor, VS Code and others. For Claude Code it installs
+as a plugin with two commands.
+
+Free to use, closed source - see the [license](#license).
+
+## What it does
+
+The assistant gets a set of tools that act on the drawing you have open:
+
+| Area | Examples |
+|------|----------|
+| Drawings | open, new, save, save as, switch, close, recover, audit |
+| Create | line, polyline, circle, arc, ellipse, spline, rectangle, hatch, text, mtext, dimension, leader, table, region, 3D face |
+| Modify | move, copy, rotate, scale, mirror, offset, stretch, align, arrays, trim, extend, break, join, fillet, chamfer, lengthen, explode |
+| Query and measure | find entities by layer, type, area or property; pick or use your selection; distance, angle, length, area; crossings of lines |
+| Layers and properties | create, rename, delete, state and properties of layers; entity properties, match properties, draw order |
+| Blocks | definitions, references, insert, attributes, create a block |
+| Layouts and output | layouts, viewports, views, UCS, zoom, PDF export |
+| References | raster images, external references, PDF import, repair of broken paths |
+| Cleanup | purge, remove duplicates, flatten to Z=0, clip to a boundary |
+| Escape hatch | run an AutoLISP expression or a command when no tool fits |
+
+Every tool with its parameters is listed in [docs/TOOLS.md](docs/TOOLS.md).
+
+Changes made by a tool are undoable: one `undo` call (or Ctrl+Z in AutoCAD)
+takes back one tool call. Many writing tools have a `dry_run` that reports
+what would change without changing it.
+
+## How it works
+
+```
+AI assistant  <-- MCP (stdio) -->  AutoCAD MCP server  <-- COM -->  AutoCAD
+(MCP client)                       (on your computer)               (running)
+```
+
+- The server is a small local program started by your MCP client. It talks
+  to the client over standard input/output and to AutoCAD through
+  **AutoCAD's own built-in COM (ActiveX Automation) interface** - the same
+  documented interface VBA macros and other automation tools use - and, where
+  COM has no equivalent, through AutoLISP expressions and regular AutoCAD
+  commands.
+- Nothing is installed into AutoCAD and AutoCAD is not modified: no plug-in,
+  no patch. The server attaches to the AutoCAD that is already running, and
+  every change to a drawing is made by AutoCAD itself - the server never
+  edits DWG files directly.
+- It runs entirely on your computer and makes no network connections of its
+  own - see the [EULA](EULA.md), section 7.
+- The server is modular: this build is the **core** module, the general
+  AutoCAD toolset. `get_server_status` lists the modules that are loaded with
+  their tool counts (here: `core`).
+
+## Requirements
+
+- Windows 10 or 11, 64-bit
+- AutoCAD (full version, not LT) - developed and tested on AutoCAD 2025
+- An MCP client: [Claude Code](https://claude.com/claude-code) or any other
+  client that runs local stdio MCP servers
+- [uv](https://docs.astral.sh/uv/) - it downloads the right Python and the
+  packages the server needs; you do not have to install Python yourself:
+
+  ```powershell
+  winget install --id=astral-sh.uv -e
+  ```
+
+## Install
+
+### Claude Code (plugin)
+
+```powershell
+claude plugin marketplace add erik-blasko/autocad-mcp
+claude plugin install autocad-mcp@autocad-mcp
+```
+
+### Any other MCP client
+
+1. Download this repository - `git clone https://github.com/erik-blasko/autocad-mcp`
+   or *Code > Download ZIP* - to a folder that stays, for example
+   `C:\Tools\autocad-mcp`.
+2. Add the server to the MCP configuration of your client (in Claude Desktop:
+   *Settings > Developer > Edit Config*; other clients have an equivalent
+   `mcpServers` section). Replace `C:/Tools/autocad-mcp` with your folder and
+   keep the forward slashes:
+
+   ```json
+   {
+     "mcpServers": {
+       "autocad": {
+         "command": "uv",
+         "args": [
+           "run", "--quiet", "--no-project", "--python", "3.14",
+           "--with-requirements", "C:/Tools/autocad-mcp/plugins/autocad-mcp/requirements.txt",
+           "python", "-m", "autocad_mcp"
+         ],
+         "env": {
+           "PYTHONPATH": "C:/Tools/autocad-mcp/plugins/autocad-mcp/server"
+         }
+       }
+     }
+   }
+   ```
+3. Restart the client.
+
+The server speaks standard MCP over stdio, so the same entry works wherever
+such servers are configured. It is developed and tested with Claude Code; if
+it misbehaves in another client, please open an issue.
+
+### First start
+
+Start AutoCAD, open a drawing, start your client and ask, for example:
+*"What is in the open AutoCAD drawing?"*
+
+The very first start downloads Python 3.14 and a few packages, which takes up
+to a minute. If the client reports the `autocad` server as failed meanwhile,
+reconnect it (in Claude Code: `/mcp`) or restart the client - the next start
+takes a few seconds.
+
+## Update
+
+Claude Code:
+
+```powershell
+claude plugin marketplace update autocad-mcp
+claude plugin update autocad-mcp@autocad-mcp
+```
+
+Then restart Claude Code (or run `/reload-plugins`). To get updates
+automatically, enable auto-update for this marketplace in `/plugin` >
+Marketplaces.
+
+Other clients: `git pull` in the folder (or download the ZIP again into the
+same folder) and restart the client.
+
+What changed is in the [changelog](CHANGELOG.md).
+
+## Good to know
+
+- The server works in the AutoCAD session that is running on your computer,
+  on the drawing that is active. It writes only into the drawing it started
+  to work on; if you switch to another drawing by hand, it says so instead of
+  changing the other one.
+- AutoCAD must be idle: a command waiting at its prompt or an open dialog
+  blocks the server until you finish or close it. The `get_server_status`
+  tool tells what the state is.
+- Keep backups. The assistant decides which tools to call; check the result
+  as you would check anybody else's work in your drawing.
+- Logs: with the Claude Code plugin in the `logs` folder of the plugin's data
+  folder under `%USERPROFILE%\.claude\plugins\data\`; otherwise in
+  `plugins\autocad-mcp\server\logs` of your folder. The environment variable
+  `AUTOCAD_MCP_LOG_DIR` moves them elsewhere.
+
+## Uninstall
+
+Claude Code:
+
+```powershell
+claude plugin uninstall autocad-mcp@autocad-mcp
+claude plugin marketplace remove autocad-mcp
+```
+
+Other clients: remove the `autocad` entry from the configuration and delete
+the folder.
+
+## License
+
+AutoCAD MCP is freeware: free of charge for private and commercial use, but
+not open source. See the [EULA](EULA.md).
+
+Autodesk and AutoCAD are registered trademarks of Autodesk, Inc. This project
+is independent and is not affiliated with or endorsed by Autodesk.
+
+Copyright (c) 2025-2026 Erik Blaško

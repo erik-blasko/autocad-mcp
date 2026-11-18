@@ -1,0 +1,14 @@
+{
+  "name": "autocad-mcp",
+  "description": "AutoCAD MCP - a local MCP server that lets Claude work in AutoCAD.",
+  "owner": {
+    "name": "Erik Blaško"
+  },
+  "plugins": [
+    {
+      "name": "autocad-mcp",
+      "source": "./plugins/autocad-mcp",
+      "description": "Drive AutoCAD from Claude: draw, edit, query, layers, blocks, layouts, PDF and raster tools over a local MCP server."
+    }
+  ]
+}

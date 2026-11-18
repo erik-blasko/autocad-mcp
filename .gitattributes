@@ -1,0 +1,3 @@
+*.pyd binary
+* text=auto eol=lf
+*.pyd -text
