@@ -1,6 +1,6 @@
 # Tool reference
 
-**AutoCAD MCP v0.75.0** - 110 tools
+**AutoCAD MCP v0.75.1** - 110 tools
 
 > Generated from the tool registry of the server - the same names, texts and
 > parameters Claude receives.
@@ -952,7 +952,7 @@ Create a rectangular model viewport on a paper layout (plan view). What it shows
 
 ### export_pdf
 
-Export to PDF (DWG To PDF.pc3). layouts: those paper layouts, one page each in the given order, each with its own viewports; paper defaults to the layout's own size. Without layouts: model space - window [[x1,y1],[x2,y2]] or the extents, scale '1:500' or fit (default), paper A4 unless given. paper 'A0'-'A4' plus orientation, plot_style e.g. 'monochrome.ctb'. The page setups are restored afterwards and the previous layout made active again; the PDF's pages are checked. Several layouts are merged into one file.
+Export to PDF (DWG To PDF.pc3). layouts: those paper layouts, one page each in the given order, each with its own viewports, plotted 1:1 from what is DRAWN on them (the stored plot area / printer is ignored): paper defaults to the media the size of the drawn content (a 630 x 297 frame -> 3X1A4), else the layout's own paper. Without layouts: model space - window [[x1,y1],[x2,y2]] (WCS) or the extents, scale '1:500' or fit (default), paper A4 unless given. paper 'A0'-'A4' plus orientation or a media name, plot_style e.g. 'monochrome.ctb'. Transparency (layers, entities) is plotted unless plot_transparency = false. The page setups are restored afterwards and the previous layout made active again; the PDF's pages are checked. Several layouts are merged into one file.
 
 **Parameters:**
 
@@ -965,6 +965,7 @@ Export to PDF (DWG To PDF.pc3). layouts: those paper layouts, one page each in t
 - `overwrite` (boolean, optional, default: False)
 - `paper` (string, optional): 'A4', 'A3', ... or a DWG To PDF media name
 - `plot_style` (string, optional): Plot style table, e.g. 'monochrome.ctb' (default: the page setup's)
+- `plot_transparency` (boolean, optional, default: True): Plot layer / entity transparency (default true; false = everything opaque)
 - `scale` (string, optional): Model space: '1:500', ... or 'fit' (default)
 - `window` (array of array, optional): Model space: [[x1, y1], [x2, y2]] (default: extents)
 
