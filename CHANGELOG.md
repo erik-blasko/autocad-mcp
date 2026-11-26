@@ -3,6 +3,19 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [0.79.1] - 2026-11-26
+
+Fix in `run_lisp`, `run_command`, `manage_ucs`, `manage_view` and the other
+tools that run AutoLISP in AutoCAD:
+
+- When you have a command waiting for input in AutoCAD (for example LINE at
+  "Specify first point"), the tool now fails within a few seconds and names
+  that command. Before, it waited up to two minutes and then pressed ESC,
+  which cancelled your command.
+- No ESC is sent for code that never started, and that code is not run
+  later when AutoCAD becomes free. ESC is still used to cancel code that
+  started and was left waiting for input itself.
+
 ## [0.76.2] - 2026-11-26
 
 Faster work in drawings with many layers, blocks or styles:
