@@ -3,6 +3,21 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [0.76.2] - 2026-11-26
+
+Faster work in drawings with many layers, blocks or styles:
+
+- Layers, text and dimension styles, linetypes, blocks and groups given by
+  name are found with one call to AutoCAD instead of going through the whole
+  list. In a drawing with 126 layers finding a layer took 0.5 s on every call
+  of a creation tool; now it takes about 20 ms.
+- Tools that move, copy, rotate, edit or change objects check only the layers
+  of those objects for a lock, instead of every layer of the drawing (about
+  0.5 s less per call in the same drawing).
+- Behaviour is unchanged: names are still matched regardless of upper and
+  lower case, a missing layer or style is reported as before, and objects on
+  locked layers are still skipped and reported.
+
 ## [0.75.1] - 2026-11-20
 
 Fixes in `export_pdf`:
