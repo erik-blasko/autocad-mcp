@@ -5,7 +5,7 @@
       "args": [
         "run", "--quiet", "--no-project", "--python", "3.14",
         "--with-requirements", "${CLAUDE_PLUGIN_ROOT}/requirements.txt",
-        "python", "-m", "autocad_mcp"
+        "python", "-P", "-m", "autocad_mcp"
       ],
       "env": {
         "PYTHONPATH": "${CLAUDE_PLUGIN_ROOT}/server",

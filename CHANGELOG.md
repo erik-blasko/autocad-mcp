@@ -16,6 +16,10 @@ tools that run AutoLISP in AutoCAD:
   later when AutoCAD becomes free. ESC is still used to cancel code that
   started and was left waiting for input itself.
 
+Plugin launcher: the server always loads from the plugin folder. Before, a
+folder named `autocad_mcp` in the directory Claude Code was started from
+was loaded instead.
+
 ## [0.76.2] - 2026-11-26
 
 Faster work in drawings with many layers, blocks or styles:
