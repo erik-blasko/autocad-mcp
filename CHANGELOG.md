@@ -3,6 +3,20 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [0.80.1] - 2026-11-26
+
+Fix for a fresh AutoCAD installation:
+
+- `get_drawing_info`, `run_lisp`, `run_command` and the other tools that run
+  AutoLISP no longer open "Security - Unsigned Executable File" on every
+  call. AutoCAD's default security setting (SECURELOAD 1) asked about each
+  file the server loaded, and nothing ran until you answered.
+- The server now keeps those files in one folder,
+  `%LOCALAPPDATA%\autocad-mcp\lisp`, and adds only that folder to AutoCAD's
+  trusted locations (TRUSTEDPATHS). Your own trusted locations and the
+  SECURELOAD setting are not changed. If the folder cannot be added, the
+  tool says which folder to add under Options - Files - Trusted Locations.
+
 ## [0.79.1] - 2026-11-26
 
 Fix in `run_lisp`, `run_command`, `manage_ucs`, `manage_view` and the other
