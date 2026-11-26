@@ -3,6 +3,16 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [0.81.0] - 2026-11-26
+
+- `create_polyline` makes the usual 2D polyline. Points can be `[x, y]` or
+  `[x, y, z]`; when they all lie at one height, the result is a 2D polyline
+  at that height, which you can offset, fillet and filter as `polyline`.
+  Points at different heights still give a 3D polyline, and the new `mode`
+  parameter (`auto`, `2d`, `3d`) chooses the kind yourself.
+- **Change:** points with the same Z used to give a 3D polyline; they now
+  give a 2D one. Use `mode: "3d"` for the old result.
+
 ## [0.80.3] - 2026-11-26
 
 - A drawing just made or opened that does not take the code of the

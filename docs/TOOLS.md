@@ -1,6 +1,6 @@
 # Tool reference
 
-**AutoCAD MCP v0.80.3** - 110 tools
+**AutoCAD MCP v0.81.0** - 110 tools
 
 > Generated from the tool registry of the server - the same names, texts and
 > parameters Claude receives.
@@ -304,14 +304,16 @@ Create a circle from its centre and radius. Returns the handle.
 
 ### create_polyline
 
-Create a polyline (2D or 3D) in AutoCAD
+Create a polyline from points [x, y] or [x, y, z]. mode auto (default): points in one horizontal plane (no Z, or the same Z) give a 2D polyline (LWPOLYLINE, elevation = that Z) - the usual kind: it can be offset, filleted and has bulges; points with different Z give a 3D polyline. mode 2d / 3d forces the kind (2d refuses points with different Z). Returns the handle and the kind.
 
 **Parameters:**
 
-- `points` (array of array, required): Array of points, each point is [x, y, z]
+- `points` (array of array, required): At least 2 points, each [x, y] or [x, y, z]
 - `closed` (boolean, optional, default: False): Close the polyline
 - `color` (integer, optional): ACI color index (optional)
 - `layer` (string, optional): Layer name (optional)
+- `mode` (string, optional, default: 'auto'): auto: 2D when all points share one Z, else 3D
+  - one of: `auto`, `2d`, `3d`
 
 ### create_rectangle
 
