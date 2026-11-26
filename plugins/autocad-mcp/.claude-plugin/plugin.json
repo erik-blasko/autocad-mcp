@@ -1,6 +1,6 @@
 {
   "name": "autocad-mcp",
-  "version": "0.80.1",
+  "version": "0.80.2",
   "description": "Drive AutoCAD from Claude: draw, edit, query, layers, blocks, layouts, PDF and raster tools over a local MCP server.",
   "author": {
     "name": "Erik Blaško"

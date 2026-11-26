@@ -3,6 +3,15 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [0.80.2] - 2026-11-26
+
+- The tools that run AutoLISP no longer wait their whole timeout (up to
+  5 minutes) and then report AutoCAD as busy when AutoCAD does not take
+  the code. This happened now and then in a drawing just made from MCP,
+  until you clicked into it. The tool now stops within a few seconds and
+  asks you to click into that drawing; nothing runs in the meantime, and
+  the code does not run later on its own.
+
 ## [0.80.1] - 2026-11-26
 
 Fix for a fresh AutoCAD installation:
