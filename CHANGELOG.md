@@ -3,6 +3,14 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [0.80.3] - 2026-11-26
+
+- A drawing just made or opened that does not take the code of the
+  AutoLISP tools no longer needs a click from you: the tool notices it
+  within about a second and hands the code to AutoCAD another way, and
+  later calls in that drawing go that way at once. Every piece of code
+  still runs once only.
+
 ## [0.80.2] - 2026-11-26
 
 - The tools that run AutoLISP no longer wait their whole timeout (up to
