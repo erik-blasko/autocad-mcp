@@ -3,6 +3,28 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [0.84.0] - 2026-11-28
+
+Fixes from testing the tools on a fresh AutoCAD 2025:
+
+- `lengthen_entity` works again - it failed in every published build
+  ("must be real number, not NoneType") because of how the build was
+  compiled.
+- `create_boundary` and `create_hatch` with `internal_point` find the area
+  also when it is not on screen; your view is kept.
+- `import_pdf` works on a fresh AutoCAD (it failed for every page), and a
+  PDF plotted by AutoCAD comes in at the right size: `scale` is always
+  drawing units per PDF inch, and the reply names the scale such a PDF was
+  plotted with (scale 25.4 = real size of a 1:1 plot in mm).
+- `export_pdf` of a landscape layout makes a landscape page (the content
+  was cut off on a portrait one), and `create_viewport` centres a new
+  viewport on the landscape sheet.
+- `recover_drawing` of a file that is in use stops at once and says who
+  holds it, instead of leaving AutoCAD waiting at a question.
+- `create_rectangle` makes a 2D polyline when the corners have no Z (as
+  `create_polyline`), and `corners_oriented` no longer draws a crossed
+  shape of half the area.
+
 ## [0.83.0] - 2026-11-28
 
 - Text tools warn when the text has characters the font of its style

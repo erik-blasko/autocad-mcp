@@ -1,6 +1,6 @@
 # Tool reference
 
-**AutoCAD MCP v0.83.0** - 110 tools
+**AutoCAD MCP v0.84.0** - 110 tools
 
 > Generated from the tool registry of the server - the same names, texts and
 > parameters Claude receives.
@@ -317,7 +317,7 @@ Create a polyline from points [x, y] or [x, y, z]. mode auto (default): points w
 
 ### create_rectangle
 
-Create a rectangle (closed polyline). Methods: corners (corner1 + corner2, axis-aligned), corners_oriented (corner1 + corner2 + reference = a point giving the direction of the first side), center_size (center + width + height + rotation with angle_unit, counter-clockwise from WCS X). Returns the handle.
+Create a rectangle (closed polyline). Methods: corners (corner1 + corner2, axis-aligned), corners_oriented (corner1 + corner2 + reference = a point giving the direction of the first side), center_size (center + width + height + rotation with angle_unit, counter-clockwise from WCS X). Points without Z give a 2D polyline (LWPOLYLINE, elevation 0); points with Z a 3D polyline, as create_polyline. Returns the handle and the kind.
 
 **Parameters:**
 
