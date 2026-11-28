@@ -3,6 +3,17 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [0.85.0] - 2026-11-28
+
+- Every tool that draws something answers the same way: `[OK] <tool>`, the
+  handle of the new entity, then its details (a line's length, a
+  rectangle's area and perimeter, an arc's angles, ...). A refusal says
+  why - for example corners on one line, a negative width or too few
+  points for a spline - instead of a bare "Failed to create ...".
+- `get_all_layers` shows each layer's transparency.
+- `delete_layer` that deletes nothing says so ("nothing deleted").
+- `set_hatch_properties` with `dry_run` lists the values it would set.
+
 ## [0.84.0] - 2026-11-28
 
 Fixes from testing the tools on a fresh AutoCAD 2025:

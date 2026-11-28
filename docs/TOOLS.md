@@ -1,6 +1,6 @@
 # Tool reference
 
-**AutoCAD MCP v0.84.0** - 110 tools
+**AutoCAD MCP v0.85.0** - 110 tools
 
 > Generated from the tool registry of the server - the same names, texts and
 > parameters Claude receives.
