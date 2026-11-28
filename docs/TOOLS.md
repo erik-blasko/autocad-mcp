@@ -1,6 +1,6 @@
 # Tool reference
 
-**AutoCAD MCP v0.85.0** - 110 tools
+**AutoCAD MCP v0.86.0** - 110 tools
 
 > Generated from the tool registry of the server - the same names, texts and
 > parameters Claude receives.
@@ -987,7 +987,7 @@ Escape hatch: run ONE AutoCAD command with its answers, as if typed at the comma
 
 ### run_lisp
 
-Escape hatch: evaluate AutoLISP code in the active drawing (vl-load-com is available) and return the value of its last expression. Use it only when no dedicated tool does the job. The code may span lines and use (command ...); (mcp-out x) adds a line to the reply. A LISP error (also a syntax error) is returned as the message, and the call FAILS and is rolled back, like a command left waiting for input (cancelled). Object snaps are off while the code runs. Points given to (command ...) and to (ssget) window / crossing / fence selections are in the CURRENT UCS, which is often not World (get_drawing_info shows it) - pass WCS points through (trans p 0 1); those selections also see only what is on screen. Code that waits for the user (getpoint, entsel, pause, (ssget) with a pick, alert, dialogs) is refused unless interactive = true - then the user answers in AutoCAD within the timeout. Reports new entities and the entity count before/after. One undo step.
+Escape hatch: evaluate AutoLISP code in the active drawing (vl-load-com is available) and return the value of its last expression. Use it only when no dedicated tool does the job. The code may span lines and use (command ...); (mcp-out x) adds a line to the reply. A LISP error (also a syntax error) is returned as the message, and the call FAILS and is rolled back, like a command left waiting for input (cancelled). Object snaps are off while the code runs. Points given to (command ...) and to (ssget) window / crossing / fence selections are in the CURRENT UCS, which is often not World (get_drawing_info shows it) - pass WCS points through (trans p 0 1); those selections also see only what is on screen. Code that waits for the user (getpoint, entsel, pause, (ssget) with a pick, alert, dialogs) is refused unless interactive = true - then the user answers in AutoCAD within the timeout. The user's current selection is gone inside the code ((ssgetfirst) is nil) - read it first with pick_entities. Reports new entities and the entity count before/after. One undo step.
 
 **Parameters:**
 

@@ -3,6 +3,16 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [0.86.0] - 2026-11-28
+
+- `select_entities` makes a real selection: the objects get grips and the
+  next command you start (MOVE, ERASE, ...) takes them without asking.
+  Before, they were only highlighted - the command asked "Select objects"
+  again and the highlight stayed after ESC. Handles that do not exist are
+  reported as a warning.
+- `pick_entities` sees a selection made by `select_entities`.
+- Replies say "1 entity" instead of "1 entities".
+
 ## [0.85.0] - 2026-11-28
 
 - Every tool that draws something answers the same way: `[OK] <tool>`, the
