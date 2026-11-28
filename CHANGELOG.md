@@ -3,6 +3,16 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [0.82.0] - 2026-11-28
+
+- `create_polyline` keeps the heights you give. Points `[x, y]` without Z
+  give a 2D polyline; points `[x, y, z]` give a 3D polyline, also when
+  they all lie at one height, so it is ready for work in space without
+  converting it later. Mixing points with and without Z is refused unless
+  you set `mode`.
+- **Change:** points with the same Z gave a 2D polyline in 0.81.0; they
+  now give a 3D one. Use `mode: "2d"` for a 2D polyline at a height.
+
 ## [0.81.0] - 2026-11-26
 
 - `create_polyline` makes the usual 2D polyline. Points can be `[x, y]` or

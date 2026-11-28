@@ -1,6 +1,6 @@
 # Tool reference
 
-**AutoCAD MCP v0.81.0** - 110 tools
+**AutoCAD MCP v0.82.0** - 110 tools
 
 > Generated from the tool registry of the server - the same names, texts and
 > parameters Claude receives.
@@ -304,7 +304,7 @@ Create a circle from its centre and radius. Returns the handle.
 
 ### create_polyline
 
-Create a polyline from points [x, y] or [x, y, z]. mode auto (default): points in one horizontal plane (no Z, or the same Z) give a 2D polyline (LWPOLYLINE, elevation = that Z) - the usual kind: it can be offset, filleted and has bulges; points with different Z give a 3D polyline. mode 2d / 3d forces the kind (2d refuses points with different Z). Returns the handle and the kind.
+Create a polyline from points [x, y] or [x, y, z]. mode auto (default): points without Z give a 2D polyline (LWPOLYLINE, elevation 0) - it can be offset, filleted and has bulges; points with Z give a 3D polyline, also when all share one Z (a 3D polyline at one height). Mixing [x, y] and [x, y, z] is refused in auto. mode 2d forces a 2D polyline (all points at one Z, used as its elevation); mode 3d forces a 3D polyline (missing Z = 0). Returns the handle and the kind.
 
 **Parameters:**
 
@@ -312,7 +312,7 @@ Create a polyline from points [x, y] or [x, y, z]. mode auto (default): points i
 - `closed` (boolean, optional, default: False): Close the polyline
 - `color` (integer, optional): ACI color index (optional)
 - `layer` (string, optional): Layer name (optional)
-- `mode` (string, optional, default: 'auto'): auto: 2D when all points share one Z, else 3D
+- `mode` (string, optional, default: 'auto'): auto: 2D when no point has Z, 3D when the points have Z
   - one of: `auto`, `2d`, `3d`
 
 ### create_rectangle
