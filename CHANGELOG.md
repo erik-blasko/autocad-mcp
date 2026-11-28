@@ -3,6 +3,17 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [0.83.0] - 2026-11-28
+
+- Text tools warn when the text has characters the font of its style
+  cannot draw - they are stored right but drawn and plotted as `?`. The
+  Standard style of a new drawing uses `txt.shx`, which has no `ľ`, `ĺ`,
+  `ŕ`, en dash `–` or quotes `„ “`. The warning names the characters, the
+  style and the font, and advises a style with a TrueType font such as
+  Arial. Checked by `create_text`, `create_mtext`, `create_leader`,
+  `create_table`, `create_dimension`, `insert_block`, `edit_text` and
+  `set_block_attributes`.
+
 ## [0.82.0] - 2026-11-28
 
 - `create_polyline` keeps the heights you give. Points `[x, y]` without Z

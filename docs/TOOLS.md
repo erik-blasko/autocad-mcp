@@ -1,6 +1,6 @@
 # Tool reference
 
-**AutoCAD MCP v0.82.0** - 110 tools
+**AutoCAD MCP v0.83.0** - 110 tools
 
 > Generated from the tool registry of the server - the same names, texts and
 > parameters Claude receives.
@@ -337,7 +337,7 @@ Create a rectangle (closed polyline). Methods: corners (corner1 + corner2, axis-
 
 ### create_text
 
-Create a single-line TEXT (DTEXT). position is the justification point (left = start of the baseline; middle_center = the middle of the text, ...); justify 'aligned' / 'fit' run from position to end_point (aligned: AutoCAD sets the height, fit: the width). rotation counter-clockwise from WCS X with angle_unit; style, width_factor and oblique (max +-85 deg) optional. Placed in WCS whatever the UCS; every value read back. Several lines: create_mtext.
+Create a single-line TEXT (DTEXT). position is the justification point (left = start of the baseline; middle_center = the middle of the text, ...); justify 'aligned' / 'fit' run from position to end_point (aligned: AutoCAD sets the height, fit: the width). rotation counter-clockwise from WCS X with angle_unit; style, width_factor and oblique (max +-85 deg) optional. Placed in WCS whatever the UCS; every value read back. Several lines: create_mtext. [WARN] names characters the style's font lacks (they plot as '?', e.g. l-caron in txt.shx of Standard).
 
 **Parameters:**
 
@@ -737,7 +737,7 @@ Put points or blocks along a curve (AutoCAD DIVIDE / MEASURE, plus explicit stat
 
 ### create_mtext
 
-Create multiline text (MText). Line breaks in text become paragraphs; MText codes (\P, {\b1;...}) work; Unicode (diacritics) is kept. attachment says which point of the text box sits at the position. width 0 = no wrapping.
+Create multiline text (MText). Line breaks in text become paragraphs; MText codes (\P, {\b1;...}) work; Unicode (diacritics) is kept. attachment says which point of the text box sits at the position. width 0 = no wrapping. [WARN] names characters the style's font lacks (they plot as '?').
 
 **Parameters:**
 
