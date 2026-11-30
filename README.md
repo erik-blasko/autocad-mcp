@@ -47,10 +47,16 @@ AI assistant  <-- MCP (stdio) -->  AutoCAD MCP server  <-- COM -->  AutoCAD
   documented interface VBA macros and other automation tools use - and, where
   COM has no equivalent, through AutoLISP expressions and regular AutoCAD
   commands.
-- Nothing is installed into AutoCAD and AutoCAD is not modified: no plug-in,
-  no patch. The server attaches to the AutoCAD that is already running, and
-  every change to a drawing is made by AutoCAD itself - the server never
-  edits DWG files directly.
+- Nothing is installed into AutoCAD: no plug-in, no patch. The server
+  attaches to the AutoCAD that is already running (it never starts AutoCAD
+  itself), and every change to a drawing is made by AutoCAD itself - the
+  server never edits DWG files directly.
+- The one setting it changes: it adds its own folder
+  `%LOCALAPPDATA%\autocad-mcp\lisp` to AutoCAD's trusted locations
+  (`TRUSTEDPATHS`). It writes the AutoLISP it runs into that folder, and
+  without the entry AutoCAD (with `SECURELOAD` on, the default) would ask
+  for permission on every such call. The folder is in your user profile and
+  holds only the server's own files. See [Uninstall](#uninstall) to remove it.
 - It runs entirely on your computer and makes no network connections of its
   own - see the [EULA](EULA.md), section 7.
 - The server is modular: this build is the **core** module, the general
@@ -63,12 +69,25 @@ AI assistant  <-- MCP (stdio) -->  AutoCAD MCP server  <-- COM -->  AutoCAD
 - AutoCAD (full version, not LT) - developed and tested on AutoCAD 2025
 - An MCP client: [Claude Code](https://claude.com/claude-code) or any other
   client that runs local stdio MCP servers
-- [uv](https://docs.astral.sh/uv/) - it downloads the right Python and the
-  packages the server needs; you do not have to install Python yourself:
+- [uv](https://docs.astral.sh/uv/) - it starts the server: it downloads the
+  right Python and the packages the server needs, so you do not have to
+  install Python yourself. Needed with every client.
 
   ```powershell
   winget install --id=astral-sh.uv -e
   ```
+
+  Without winget, the official installer:
+  `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+- [Git for Windows](https://git-scm.com/download/win) - only when the
+  repository is cloned: the Claude Code plugin install clones it with Git,
+  as does `git clone`. Downloading the ZIP needs no Git.
+
+  ```powershell
+  winget install --id=Git.Git -e
+  ```
+
+Check in a new terminal: `uv --version` (and `git --version` if you need Git).
 
 ## Install
 
@@ -118,9 +137,17 @@ Start AutoCAD, open a drawing, start your client and ask, for example:
 *"What is in the open AutoCAD drawing?"*
 
 The very first start downloads Python 3.14 and a few packages, which takes up
-to a minute. If the client reports the `autocad` server as failed meanwhile,
+to a minute - longer than many clients wait for a server to start (Claude
+Code: 30 s). If the client reports the `autocad` server as failed meanwhile,
 reconnect it (in Claude Code: `/mcp`) or restart the client - the next start
-takes a few seconds.
+takes a few seconds. To avoid that, download Python beforehand:
+
+```powershell
+uv python install 3.14
+```
+
+The server is ready when the `get_server_status` tool answers; it also
+tells whether AutoCAD is running and a drawing is open.
 
 ## Update
 
@@ -167,6 +194,15 @@ claude plugin marketplace remove autocad-mcp
 
 Other clients: remove the `autocad` entry from the configuration and delete
 the folder.
+
+What stays after uninstalling, with any client:
+
+- The trusted location in AutoCAD: *Options > Files > Trusted Locations*,
+  remove `%LOCALAPPDATA%\autocad-mcp\lisp` (as AutoCAD shows it, with your
+  user name in the path).
+- The folder `%LOCALAPPDATA%\autocad-mcp` - delete it.
+- The logs (see [Good to know](#good-to-know)) - delete them if you do not
+  need them.
 
 ## License
 

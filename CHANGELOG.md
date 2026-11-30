@@ -3,6 +3,24 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [0.86.1] - 2026-11-30
+
+Findings of a clean install in Windows Sandbox (fresh Windows, AutoCAD 2025,
+Claude Code, the plugin from the marketplace).
+
+- The server no longer starts AutoCAD. When AutoCAD was not running, most
+  tools started it and worked in a new empty drawing; now they answer
+  "AutoCAD is not running" and you start it yourself.
+- `set_layer_properties` accepts color names (red, blue, ...) like
+  `create_layer`, as its description says. Before, only numbers worked.
+- Logs: every tool call gets a result line, a failed call is logged as a
+  warning with the reason, `errors.log` lists errors with their details,
+  and log files that would stay empty are no longer created.
+- README: Git is needed when the repository is cloned (also by the Claude
+  Code plugin install), uv without winget, downloading Python before the
+  first start, the trusted location the server adds in AutoCAD and how to
+  remove it after uninstalling.
+
 ## [0.86.0] - 2026-11-28
 
 - `select_entities` makes a real selection: the objects get grips and the
