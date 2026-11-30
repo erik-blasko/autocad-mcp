@@ -102,11 +102,15 @@ claude plugin install autocad-mcp@autocad-mcp
 
 1. Download this repository - `git clone https://github.com/erik-blasko/autocad-mcp`
    or *Code > Download ZIP* - to a folder that stays, for example
-   `C:\Tools\autocad-mcp`.
-2. Add the server to the MCP configuration of your client (in Claude Desktop:
-   *Settings > Developer > Edit Config*; other clients have an equivalent
-   `mcpServers` section). Replace `C:/Tools/autocad-mcp` with your folder and
-   keep the forward slashes:
+   `C:\Tools\autocad-mcp`. The ZIP unpacks into a folder named
+   `autocad-mcp-main`; what matters below is the folder that contains
+   `plugins` - check that `plugins\autocad-mcp\requirements.txt` is in it.
+2. Add the server to the `mcpServers` section of your client's MCP
+   configuration. In Claude Desktop that is the file
+   `claude_desktop_config.json` (where the app keeps it, and the menu that
+   opens it, differ between versions); other clients have an equivalent
+   section. Replace `C:/Tools/autocad-mcp` with your folder and keep the
+   forward slashes:
 
    ```json
    {

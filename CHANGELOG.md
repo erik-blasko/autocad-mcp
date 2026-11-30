@@ -3,6 +3,20 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [0.86.2] - 2026-11-30
+
+Findings of a second clean install, in Claude Code, Claude Desktop's Code
+tab and Claude Desktop's Chat.
+
+- Opening the plugin folder (for example the unpacked ZIP) in Claude Code
+  no longer adds a second `autocad` server that fails to start. The
+  plugin's server settings moved from `.mcp.json` into `plugin.json`.
+- README, other clients: the ZIP from GitHub unpacks into
+  `autocad-mcp-main` - the paths in the configuration point to the folder
+  that contains `plugins`. Claude Desktop is described by its configuration
+  file `claude_desktop_config.json` instead of a menu path, because the menu
+  and the file's location differ between versions.
+
 ## [0.86.1] - 2026-11-30
 
 Findings of a clean install in Windows Sandbox (fresh Windows, AutoCAD 2025,
