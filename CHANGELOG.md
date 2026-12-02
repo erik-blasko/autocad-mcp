@@ -3,6 +3,14 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [1.0.0] - 2026-12-02
+
+First public release. The server is the same as 0.86.2.
+
+- Installing needs no GitHub account: the Claude Code plugin install
+  (`claude plugin marketplace add` + `install`) and the ZIP download were
+  tested on a fresh Windows without a GitHub login.
+
 ## [0.86.2] - 2026-11-30
 
 Findings of a second clean install, in Claude Code, Claude Desktop's Code
