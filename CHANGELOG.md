@@ -7,6 +7,10 @@ version of the server; numbers missing here were not published.
 
 First public release. The server is the same as 0.86.2.
 
+- Claude Desktop extension: `autocad-mcp-1.0.0.mcpb` (MCP Bundle) is an
+  asset of the release - open it to install; tested on Claude Desktop. The
+  server is listed in the MCP Registry as `io.github.erik-blasko/autocad-mcp`
+  (`server.json`).
 - Installing needs no GitHub account: the Claude Code plugin install
   (`claude plugin marketplace add` + `install`) and the ZIP download were
   tested on a fresh Windows without a GitHub login.

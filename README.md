@@ -7,7 +7,7 @@ tools, not by guessing commands.
 
 It works with any MCP client that can start a local (stdio) server - Claude
 Code, Claude Desktop, Cursor, VS Code and others. For Claude Code it installs
-as a plugin with two commands.
+as a plugin with two commands, for Claude Desktop as an extension (`.mcpb`).
 
 Free to use, closed source - see the [license](#license).
 
@@ -98,6 +98,15 @@ claude plugin marketplace add erik-blasko/autocad-mcp
 claude plugin install autocad-mcp@autocad-mcp
 ```
 
+### Claude Desktop (extension)
+
+Download `autocad-mcp-<version>.mcpb` from the
+[latest release](https://github.com/erik-blasko/autocad-mcp/releases/latest)
+and open it (double-click, or *Settings > Extensions* in Claude Desktop), then
+confirm the install. The bundle is not signed yet, so Claude Desktop may say
+so before installing. uv (see [Requirements](#requirements)) has to be
+installed.
+
 ### Any other MCP client
 
 1. Download this repository - `git clone https://github.com/erik-blasko/autocad-mcp`
@@ -166,6 +175,9 @@ Then restart Claude Code (or run `/reload-plugins`). To get updates
 automatically, enable auto-update for this marketplace in `/plugin` >
 Marketplaces.
 
+Claude Desktop extension: download the new `.mcpb` from the release and
+open it - it replaces the installed version.
+
 Other clients: `git pull` in the folder (or download the ZIP again into the
 same folder) and restart the client.
 
@@ -183,7 +195,8 @@ What changed is in the [changelog](CHANGELOG.md).
 - Keep backups. The assistant decides which tools to call; check the result
   as you would check anybody else's work in your drawing.
 - Logs: with the Claude Code plugin in the `logs` folder of the plugin's data
-  folder under `%USERPROFILE%\.claude\plugins\data\`; otherwise in
+  folder under `%USERPROFILE%\.claude\plugins\data\`; with the Claude
+  Desktop extension in the `logs` folder of the installed extension; otherwise in
   `plugins\autocad-mcp\server\logs` of your folder. The environment variable
   `AUTOCAD_MCP_LOG_DIR` moves them elsewhere.
 
@@ -195,6 +208,8 @@ Claude Code:
 claude plugin uninstall autocad-mcp@autocad-mcp
 claude plugin marketplace remove autocad-mcp
 ```
+
+Claude Desktop extension: *Settings > Extensions*, AutoCAD MCP, uninstall.
 
 Other clients: remove the `autocad` entry from the configuration and delete
 the folder.
