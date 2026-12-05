@@ -11,6 +11,25 @@ as a plugin with two commands, for Claude Desktop as an extension (`.mcpb`).
 
 Free to use, closed source - see the [license](#license).
 
+## See it in action
+
+**Drawing from a prompt** - layers, walls with a hatch, a door, dimensions
+and a room label in an empty drawing:
+
+![The assistant draws a 5 x 4 m room with walls, a door, dimensions and a room label](docs/images/demo-draw.gif)
+
+**Working with an existing drawing** - Autodesk's *Floor Plan Sample*: the
+building is greyed out and the furniture counted into a table; then the
+furniture is hidden, the room tags are replaced with numbered circles (red =
+no furniture in the room), a room summary table is added and the furniture
+is shown again:
+
+![The assistant counts the furniture of an office floor plan, renumbers the rooms and adds summary tables](docs/images/demo-edit.gif)
+
+Recorded in AutoCAD 2025 with Claude Code; the GIFs are sped up. In the second
+one the assistant places the room numbers with the `run_lisp` escape hatch;
+everything else is done by the dedicated tools.
+
 ## What it does
 
 The assistant gets a set of tools that act on the drawing you have open:
