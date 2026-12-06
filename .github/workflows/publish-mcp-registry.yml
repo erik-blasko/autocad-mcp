@@ -1,0 +1,73 @@
+# Publishes server.json to the official MCP Registry
+# (io.github.erik-blasko/autocad-mcp) whenever a GitHub Release is published.
+# The release must carry the .mcpb named in server.json; the check below
+# refuses to publish when the file is missing or its SHA-256 or version differ.
+# Login is GitHub OIDC - no token or secret is stored.
+# Run it by hand (Actions > Run workflow) to republish the current server.json.
+
+name: Publish to MCP Registry
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # OIDC login to the registry
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Check server.json against the release asset
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version server.json)"
+          url="$(jq -r '.packages[0].identifier' server.json)"
+          want="$(jq -r '.packages[0].fileSha256' server.json)"
+          if [ "${GITHUB_EVENT_NAME}" = "release" ] && [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "server.json version ${version} does not match the release tag ${GITHUB_REF_NAME}"; exit 1
+          fi
+          case "$url" in
+            *"/releases/download/v${version}/"*) ;;
+            *) echo "identifier ${url} is not the v${version} release asset"; exit 1 ;;
+          esac
+          curl --fail --location --silent --show-error --output asset.mcpb "$url"
+          got="$(sha256sum asset.mcpb | cut -d' ' -f1)"
+          if [ "$got" != "$want" ]; then
+            echo "SHA-256 of ${url} is ${got}, server.json says ${want}"; exit 1
+          fi
+          rm -f asset.mcpb
+          echo "server.json ${version} matches ${url}"
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Login to the MCP Registry (GitHub OIDC)
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish
+        run: ./mcp-publisher publish
