@@ -3,6 +3,26 @@
 Changes of the published builds of AutoCAD MCP. The version number is the
 version of the server; numbers missing here were not published.
 
+## [1.0.2] - 2026-12-06
+
+Fixes of problems seen while recording the README demos.
+
+- New and changed entities show at once. AutoCAD did not draw what a tool
+  had just created (texts, tables, even a circle) until the next command,
+  and the result of `undo` showed late too; you had to regenerate the
+  drawing to see it. The server now refreshes AutoCAD's window after every
+  change, without a regen.
+- `create_table` without a title shows every header cell. The first row
+  stayed merged across all columns, so a header "Item | Qty" showed only
+  "Item".
+- `create_table` sizes its columns by the real width of the text, so short
+  cells no longer wrap ("Qty" was split into "Qt / y").
+- `create_mtext` describes bold and italic correctly: `{\fArial|b1;...}`
+  and `{\fArial|i1;...}` (TrueType fonts). The earlier hint `{\b1;...}` is
+  not an MText code and printed "1;..." as text.
+- Claude Desktop extension: `autocad-mcp-1.0.2.mcpb` is an asset of the
+  release; the MCP Registry entry (`server.json`) points to it.
+
 ## [1.0.0] - 2026-12-02
 
 First public release. The server is the same as 0.86.2.

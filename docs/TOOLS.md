@@ -1,6 +1,6 @@
 # Tool reference
 
-**AutoCAD MCP v1.0.0** - 110 tools
+**AutoCAD MCP v1.0.2** - 110 tools
 
 > Generated from the tool registry of the server - the same names, texts and
 > parameters Claude receives.
@@ -737,7 +737,7 @@ Put points or blocks along a curve (AutoCAD DIVIDE / MEASURE, plus explicit stat
 
 ### create_mtext
 
-Create multiline text (MText). Line breaks in text become paragraphs; MText codes (\P, {\b1;...}) work; Unicode (diacritics) is kept. attachment says which point of the text box sits at the position. width 0 = no wrapping. [WARN] names characters the style's font lacks (they plot as '?').
+Create multiline text (MText). Line breaks in text become paragraphs; MText codes work: \P paragraph, {\L...} underline, {\C1;...} colour, {\H1.5x;...} height. Bold / italic only with a TrueType font, by naming it: {\fArial|b1;...} bold, {\fArial|i1;...} italic (MText has no \b code - '\b1;' is printed as text). Unicode (diacritics) is kept. attachment says which point of the text box sits at the position. width 0 = no wrapping. [WARN] names characters the style's font lacks (they plot as '?').
 
 **Parameters:**
 
